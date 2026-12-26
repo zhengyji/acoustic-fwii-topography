@@ -1,0 +1,18 @@
+{
+  "model_npz": "data/canadian_foothills_15m/canadian_foothills_15m_fields.npz",
+  "ibm_ghost_band_cells": 2,
+  "ibm_support_radius_initial_cells": 2.5,
+  "ibm_support_radius_max_cells": 8.0,
+  "ibm_support_radius_grow": 1.15,
+  "ibm_eta_cutoff_cells": 0.5,
+  "ibm_cfl_limit": 0.35,
+  "absorbing_boundary": "cpml",
+  "upper_boundary": "free_surface",
+  "absorbing_top_depth_m": 180.0,
+  "pml_reflection": 1e-10,
+  "pml_power": 3,
+  "initial_vp_smoothing_sigma_grid": 0.0,
+  "initial_vp_smoothing_truncate": 2.0,
+  "cpml_alpha_max": null,
+  "fpeak": 10.0
+}

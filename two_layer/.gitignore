@@ -1,0 +1,9 @@
+/.venv/
+/native/build_info.json
+/native/libfwii.*
+/preview/
+/results_2shot/
+/validation/
+/.qa.*/
+__pycache__/
+*.pyc
