@@ -28,15 +28,14 @@ For parallel runs on one compute node, use `make mpi` with Open MPI 5 and a comp
 
 Follow [MODEL.md](MODEL.md) to prepare the external grid. The driver checks the prepared fields, independent of ZIP compression. Omit `--run` to print the parameters without starting the solver.
 
-| Name | Shots | Offset | Velocity | Updates | Figures |
-|---|---:|---|---|---|---|
-| spectra | 3 | up to 6240 m | true | forward only | 7, 8 |
-| five-exact | 5 | full | true | 50 | 9–11 |
-| five-smoothed | 5 | full | smoothed | 50 | 14 |
-| full-exact | 48 | full | true | 50 | 12 |
-| full-smoothed | 48 | full | smoothed | 50 | 13 |
-| short-direct | 48 | up to 510 m | smoothed | 30 scheduled | 15 |
-| short-multiscale | 48 | up to 510 m | smoothed | 5 × 10 | 15 |
+| Name | Shots | Offset | Velocity | Updates |
+|---|---:|---|---|---|
+| spectra | 3 | up to 6240 m | true | forward only |
+| five-exact | 5 | full | true | 50 |
+| full-exact | 48 | full | true | 50 |
+| full-smoothed | 48 | full | smoothed | 50 |
+| short-direct | 48 | up to 510 m | smoothed | 30 scheduled |
+| short-multiscale | 48 | up to 510 m | smoothed | 5 × 10 |
 
 For example, after preparing the input, run the following for FS. Repeat with `--boundary AB` for the other boundary.
 
@@ -45,8 +44,6 @@ python paper.py spectra --boundary FS --run
 python gathers.py results/spectra-FS --shot 2
 python paper.py five-exact --boundary FS --run
 python gathers.py results/five-exact-FS --shot 1 --iteration 50
-python paper.py five-smoothed --boundary FS --run
-python gathers.py results/five-smoothed-FS --shot 3 --iteration 50
 python paper.py full-exact --boundary FS --run
 python paper.py full-smoothed --boundary FS --run
 python paper.py short-direct --boundary FS --run
@@ -61,6 +58,6 @@ Both predicted and observed data are filtered. FS uses a Gaussian low-pass and A
 
 The driver tests the filters on small grids, checks both gradient components on the full acquisition and stores accepted updates in `case/checkpoints/`. The `rx` and `rz` fields include computational padding. Use `x`, `z` and `surface` from `case/inversion_setup.npz` to select the physical subsurface. The `rz_ncc` column in `case/model_error_history.csv` is the uncentred normalized dot product with the true vertical reflectivity over that domain.
 
-For the comparison in Fig. 15, use the direct FS checkpoint at 30, the direct AB checkpoint at 28 and both multiscale checkpoints at 50. The equal-iteration short-offset comparison in Section 4.2 uses 28. Numerical differences across compilers, parallel reductions and optimizers can affect the search path.
+To compare direct and multiscale inversion, use the direct FS checkpoint at iteration 30, the direct AB checkpoint at iteration 28 and both multiscale checkpoints at iteration 50. To compare full and short offsets at the same iteration, use iteration 28. Numerical differences across compilers, parallel reductions and optimizers can affect the search path.
 
 The optional gather utility exports arrays indexed by time and receiver. It computes the mean frequency using spectral power over 0–60 Hz after removing the trace means and applying a Hann window. Predicted and observed gathers use the same boundary-specific filter. Residuals are predicted minus observed, with no display gain applied.

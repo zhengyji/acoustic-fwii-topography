@@ -6,12 +6,13 @@ The two-dimensional acoustic solver propagates pressure on a Cartesian grid. An 
 
 ## Examples
 
-| Paper | Directory | What to run |
+| Paper section | Directory | What to run |
 |---|---|---|
-| Section 3, Figs 2–5 | [Two-layer model](two_layer/) | Generate three rectangular uplifts and compare absorbing, planar and sinusoidal top boundaries. |
-| Section 4, Figs 6–8 | [Canadian Foothills](foothills/) | Prepare the input grid and compare pressure gathers and spectra. |
-| Sections 4.1–4.2, Figs 9–14 | [Canadian Foothills](foothills/) | Compare five and 48 shots at full aperture with exact and smoothed migration velocities. |
-| Section 4.3, Fig. 15 | [Canadian Foothills](foothills/) | Compare fixed-band and multiscale inversion at a maximum offset of 510 m. |
+| 3 | [Two-layer model](two_layer/) | Generate three rectangular uplifts and compare absorbing, planar and sinusoidal top boundaries. |
+| 4 | [Canadian Foothills](foothills/) | Prepare the input grid and compare pressure gathers and spectra. |
+| 4.1 | [Canadian Foothills](foothills/) | Compare five and 48 shots at full aperture using the true migration velocity. |
+| 4.2 | [Canadian Foothills](foothills/) | Compare true and smoothed migration velocities at full aperture using 48 shots. |
+| 4.3 | [Canadian Foothills](foothills/) | Compare fixed-band and multiscale inversion at a maximum offset of 510 m. |
 
 Start with the two-layer example. Its small numerical test and the Foothills solver tests both run without external seismic data. The full Foothills experiment requires a separately obtained [velocity grid](foothills/MODEL.md).
 

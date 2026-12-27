@@ -20,7 +20,6 @@ MODEL = ROOT / "data/canadian_foothills_15m/canadian_foothills_15m_fields.npz"
 EXPERIMENTS = {
     "spectra": ("three_short", 0, None),
     "five-exact": ("five_full", 0, matched_broad_spec),
-    "five-smoothed": ("five_full", 15, matched_broad_spec),
     "full-exact": ("fortyeight_full", 0, matched_broad_spec),
     "full-smoothed": ("fortyeight_full", 15, matched_broad_spec),
     "short-direct": ("fortyeight_short", 15, fixed48_spec),
@@ -34,7 +33,6 @@ def configuration(name, boundary, ranks=1, threads=2):
     if not 1 <= ranks <= geometry["nshots"] or threads < 1:
         raise ValueError("Use 1..nshots ranks and at least one thread per rank")
     spec = schedule() if schedule else None
-    original_tolerance = name == "five-smoothed"
     return dict(boundary={"FS": "free_surface", "AB": "terrain_pml"}[boundary],
                 acquisition_profile=profile, nshots=geometry["nshots"],
                 source_x_m=geometry["source_x_m"], receiver_counts=geometry["receiver_counts"],
@@ -45,8 +43,7 @@ def configuration(name, boundary, ranks=1, threads=2):
                 initial_reflectivity="zero", bathy_m=30., fixed_nonupdated_reflectivity=0.,
                 checkpoint_interval=192, derivative_float_bytes=8,
                 mpi_ranks=ranks, omp_threads=threads, model_scale=.01, maxcor=6,
-                maxls=12 if original_tolerance else 40, gtol=1e-8 if original_tolerance else 0.,
-                ftol=1e-12 if original_tolerance else 0., regularization="none",
+                maxls=40, gtol=0., ftol=0., regularization="none",
                 multiscale=spec, maxiter=spec["total_maxiter"] if spec else 0)
 
 
